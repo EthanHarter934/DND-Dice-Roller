@@ -1,0 +1,29 @@
+{
+  "name": "dnd-dice-roller",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A clean, animated dice roller for Dungeons & Dragons",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "prestart": "node scripts/ensure-build.mjs",
+    "start": "electron .",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/gloock": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "electron": "^41.7.1",
+    "typescript": "^7.0.2",
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12"
+  }
+}
