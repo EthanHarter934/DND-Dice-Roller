@@ -21,12 +21,43 @@ To launch it with a double-click, create a desktop shortcut with this as the tar
 cmd /c "cd /d C:\path\to\DND-Dice-Roller && npm start"
 ```
 
+### Build the Windows installer
+
+```sh
+npm run package
+```
+
+This writes two files to `release/`:
+
+- `Dice-Roller-Setup-<version>.exe`: an installer that adds Start menu and desktop shortcuts and an
+  uninstaller. This is the one to share.
+- `Dice-Roller-Portable-<version>.exe`: a single exe that runs without installing.
+
+To ship an update, bump `version` in `package.json`, run `npm run package` again and share the new
+installer. Installing over an older version keeps history and saved rolls.
+
+### Share it with your group
+
+1. Upload `release/Dice-Roller-Setup-<version>.exe` (about 100 MB) somewhere your group can reach:
+   - **GitHub Releases**: `gh release create v1.0.0 release/Dice-Roller-Setup-1.0.0.exe --title "Dice Roller 1.0.0"`.
+     While the repo is private, only people with access to it can download the file.
+   - **Google Drive, OneDrive or Dropbox**: upload it and share a link. Chat apps like Discord
+     usually can't take a file this large.
+2. The installer isn't code-signed, so Windows shows "Windows protected your PC" the first time.
+   Click **More info**, then **Run anyway**. Some browsers also ask you to confirm keeping the
+   download.
+3. The installer is Windows-only. On a Mac or Linux, run it from source with `npm install` and
+   `npm start`.
+
+Each person's history and saved rolls stay on their own computer.
+
 ### Other commands
 
 | Command         | What it does                                                    |
 | --------------- | --------------------------------------------------------------- |
 | `npm run dev`   | Runs the app in your browser at http://localhost:5173 with hot reload |
 | `npm run build` | Type-checks and rebuilds the desktop app                        |
+| `npm run package` | Builds the Windows installer and portable exe into `release/` |
 | `npm test`      | Runs the dice engine tests                                      |
 
 The browser version and the desktop app keep separate history and saved rolls.
